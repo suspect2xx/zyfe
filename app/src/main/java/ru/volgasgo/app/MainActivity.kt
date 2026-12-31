@@ -311,6 +311,20 @@ private fun VolgaSgoApp(vm: MainViewModel) {
                     } else {
                         Text("Вышла новая версия zyfe на GitHub.")
                     }
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = if (info.expectedSha256 != null) {
+                            "SHA-256: ${info.expectedSha256.take(16)}… (будет проверен)"
+                        } else {
+                            "SHA-256 не указан — установка заблокирована"
+                        },
+                        style = androidx.compose.material3.MaterialTheme.typography.labelMedium,
+                        color = if (info.expectedSha256 != null) {
+                            androidx.compose.material3.MaterialTheme.colorScheme.primary
+                        } else {
+                            androidx.compose.material3.MaterialTheme.colorScheme.error
+                        },
+                    )
                     updateProgress?.let { p ->
                         Spacer(Modifier.height(12.dp))
                         LinearProgressIndicator(

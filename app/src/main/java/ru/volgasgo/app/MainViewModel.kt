@@ -436,24 +436,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun downloadAndInstallUpdate(info: UpdateChecker.ReleaseInfo) {
-        val url = info.apkDownloadUrl ?: run {
-            _uiState.update { it.copy(snackbarMessage = "APK не прикреплён к релизу ${info.tagName}") }
-            return
-        }
         viewModelScope.launch(Dispatchers.IO) {
             _updateProgress.value = 0f
             try {
-                val apkFile = updateChecker.downloadApk(
+                val apkFile = updateChecker.downloadAndVerifyApk(
                     getApplication(),
-                    url,
-                    info.tagName,
+                    info,
                 ) { frac -> _updateProgress.value = frac }
                 _updateProgress.value = null
                 _availableUpdate.value = null
                 UpdateChecker.installApk(getApplication(), apkFile)
             } catch (e: Exception) {
                 _updateProgress.value = null
-                _uiState.update { it.copy(snackbarMessage = e.message ?: "Ошибка загрузки обновления") }
+                _uiState.update { it.copy(snackbarMessage = e.message ?: "Ошибка проверки обновления") }
             }
         }
     }
