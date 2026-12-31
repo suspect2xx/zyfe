@@ -3,8 +3,9 @@
 `zyfe` — открытый (open-source) Android-клиент для электронного дневника `sgo.volganet.ru`. Весь исходный код лежит в этом репозитории, сторонней телеметрии, рекламы и скрытых серверов нет.
 
 ## Проверка VirusTotal
-- **Актуальный скан APK (`v0.1-alpha`):** [Открыть отчёт VirusTotal](https://www.virustotal.com/gui/file/67dca678619b40cf92aacd5426bb87c6719ab41146c09b72b3b6232cea54f346?nocache=1)
-- **SHA-256:** `67dca678619b40cf92aacd5426bb87c6719ab41146c09b72b3b6232cea54f346`
+- **Актуальный скан APK (`v0.2-alpha`):** [Открыть отчёт VirusTotal](https://www.virustotal.com/gui/file-analysis/NDAyNDBjMWYzNDIyNDhkMGYwMzVjMThhYjRmODE3YzY6MTc5ODcxMDc0Mg==)
+- **SHA-256 (`v0.2-alpha`):** `b84f49e95523675e04c544560b057746653891602631ff9ff1bd66b3ca2b4162`
+- **Предыдущий скан (`v0.1-alpha`):** [Открыть отчёт VirusTotal](https://www.virustotal.com/gui/file/67dca678619b40cf92aacd5426bb87c6719ab41146c09b72b3b6232cea54f346?nocache=1) (`67dca678619b40cf92aacd5426bb87c6719ab41146c09b72b3b6232cea54f346`)
 
 ## Что именно делает приложение
 1. **Авторизация**
